@@ -76,10 +76,8 @@ def ConsecutiveOccurrence (H : Finset ℕ) (p : ℕ) : Prop :=
     ∀ q ∈ Finset.Icc p (p + span H), q.Prime → q ∈ H.image (fun h => p + h)
 
 /-- Number of occurrences of the pattern H whose first prime is at most x. -/
-def tupleCount (H : Finset ℕ) (x : ℕ) : ℕ :=
-  (by
-    classical
-    exact ((Finset.range (x + 1)).filter (fun p => ConsecutiveOccurrence H p)).card)
+noncomputable def tupleCount (H : Finset ℕ) (x : ℕ) : ℕ :=
+  Set.ncard {p : ℕ | p ≤ x ∧ ConsecutiveOccurrence H p}
 
 /-- p is a prime starting an occurrence of the chosen n-tuple pattern at which the
 Hardy-Littlewood difference first becomes positive. -/
